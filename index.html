@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gia sư AI song ngữ Việt – Nhật | 15 phút mỗi ngày</title>
+<meta name="description" content="Chụp bài tập của con, nhận ngay buổi học 15 phút: giải thích tiếng Việt cho bố mẹ, bài luyện tiếng Nhật cho con. Không cần biết dùng AI.">
+<style>
+:root{--navy:#173a5e;--blue:#2b7bbb;--gold:#f2a93b;--bg:#f5f8fb;--card:#fff;--text:#1d2a36;--muted:#647482;--line:#dfe8ef;--ok:#177245}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Hiragino Sans","Noto Sans",sans-serif;font-size:16px;line-height:1.65}
+header{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:34px 20px 28px;text-align:center}
+header .badge{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:3px 14px;font-size:13px}
+header h1{margin:14px 0 8px;font-size:27px;line-height:1.35}
+header p{margin:0;color:#dcebf7}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:20px;color:var(--navy)}
+label{display:block;font-weight:700;color:var(--navy);margin:14px 0 6px;font-size:15px}
+select,textarea,input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;font-size:16px;font-family:inherit;background:#fff}
+textarea{min-height:84px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:700}
+.btn{display:block;width:100%;border:0;border-radius:13px;padding:15px;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--gold);color:#2a1c04;margin-top:18px}
+.btn.secondary{background:#eef3f8;color:var(--navy);font-weight:600}
+.btn:disabled{opacity:.55}
+.photo-box{border:2px dashed #b9cbdb;border-radius:13px;padding:18px;text-align:center;color:var(--muted);cursor:pointer;background:#fbfdff}
+.photo-box img{max-width:100%;border-radius:10px;display:block;margin:0 auto}
+.sample{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:10px;cursor:pointer;background:#fff;text-align:left;width:100%;font-family:inherit;font-size:15px}
+.sample b{color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.steps div{background:#eef5fb;border-radius:13px;padding:14px 8px}
+.steps .n{font-size:22px;font-weight:800;color:var(--blue)}
+.steps p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.lesson h3{color:var(--navy);margin:22px 0 8px;font-size:18px}
+.lesson h3:first-child{margin-top:0}
+.jp{background:#fff8ec;border:1px solid #f3ddba;border-radius:12px;padding:14px 16px}
+.parent{background:#eef7f0;border:1px solid #cfe6d6;border-radius:12px;padding:14px 16px}
+ol.q li{margin-bottom:12px}
+.answer{display:none;background:#f2f6fa;border-radius:10px;padding:12px 15px;margin-top:8px}
+.timer{font-size:40px;font-weight:800;text-align:center;color:var(--navy);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-size:14px}
+.hidden{display:none!important}
+.progress{display:flex;gap:6px;margin:10px 0}
+.progress span{flex:1;height:9px;border-radius:99px;background:#e2ebf2}
+.progress span.done{background:var(--gold)}
+footer{text-align:center;color:var(--muted);font-size:13.5px;padding:0 20px 40px}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid #f6d9ab;border-top-color:#2a1c04;border-radius:50%;animation:r .8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+<span class="badge">Dành cho bố mẹ Việt có con học trường Nhật</span>
+<h1>Chụp bài tập của con<br>Nhận ngay buổi học 15 phút</h1>
+<p>Giải thích bằng tiếng Việt cho bố mẹ · Bài luyện bằng tiếng Nhật cho con<br>Không cần biết dùng AI. Không cần soạn prompt.</p>
+</header>
+<main>
+<div class="card"><div class="steps">
+<div><div class="n">1</div><p>Chụp hoặc chọn<br>bài tập của con</p></div>
+<div><div class="n">2</div><p>App soạn sẵn<br>buổi học 15 phút</p></div>
+<div><div class="n">3</div><p>Bố mẹ ngồi cạnh<br>kèm con theo hướng dẫn</p></div>
+</div></div>
+<div class="card">
+<h2>Bắt đầu buổi học hôm nay</h2>
+<label>Con học lớp mấy?</label>
+<div class="chips" id="grades"></div>
+<label>Môn học</label>
+<div class="chips" id="subjects">
+<button class="chip on" data-v="math" type="button">算数 Toán</button>
+<button class="chip" data-v="kanji" type="button">国語 Kanji</button>
+<button class="chip" data-v="writing" type="button">作文 Viết</button>
+</div>
+<label>Chụp bài tập của con</label>
+<div class="photo-box" id="photoBox">
+<div id="photoHint">📷 Bấm để chụp hoặc chọn ảnh bài tập<br><span class="muted">Bản demo: ảnh chỉ hiện trên máy của bạn, không gửi đi đâu</span></div>
+<img id="photoPreview" class="hidden" alt="Bài tập của con">
+</div>
+<input type="file" id="photoInput" accept="image/*" class="hidden">
+<label>Hoặc gõ đề bài con đang bí</label>
+<textarea id="problem" placeholder="Ví dụ: 24÷6 の計算のしかた / 3/4 + 1/8 / 「学校」の読み方と使い方"></textarea>
+<button class="btn" id="btnMake" type="button">Tạo buổi học 15 phút</button>
+<p class="muted" style="text-align:center;margin:12px 0 0">Chưa có bài tập? Thử ngay một bài mẫu bên dưới.</p>
+<div id="samples"></div>
+</div>
+<div class="card hidden" id="lessonCard">
+<h2>Buổi học 15 phút của con</h2>
+<div class="timer" id="timer">15:00</div>
+<div class="progress" id="progress"><span></span><span></span><span></span></div>
+<div class="chips" style="justify-content:center">
+<button class="chip" id="btnTimer" type="button">▶ Bắt đầu tính giờ</button>
+<button class="chip" id="btnDone" type="button">✓ Hoàn thành buổi học</button>
+</div>
+<div class="lesson" id="lesson" style="margin-top:18px"></div>
+<button class="btn secondary" id="btnAnswers" type="button">Xem đáp án (chỉ bố mẹ)</button>
+<div class="answer" id="answers"></div>
+</div>
+<div class="card">
+<h2>Vì sao chỉ 15 phút?</h2>
+<p>Trẻ tiểu học tập trung tốt nhất trong thời gian ngắn. Mỗi buổi chỉ xử lý <b>một chỗ con đang yếu</b>: 3 phút hiểu bài, 9 phút luyện tập, 3 phút kiểm tra lại. Ngắn nên con không sợ học, bố mẹ bận đi làm vẫn kèm được mỗi tối, và học đều mỗi ngày thắng học dồn cuối tuần.</p>
+<p class="muted" id="streak"></p>
+</div>
+</main>
+<footer>Bản demo thử nghiệm · Nội dung học tập do AI hỗ trợ soạn, bố mẹ nên kiểm tra đáp án trước khi kèm con</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let grade='小3',subject='math';
+const GRADES=['小1','小2','小3','小4','小5','小6','中1','中2','中3'];
+$('grades').innerHTML=GRADES.map(g=>'<button class="chip '+(g===grade?'on':'')+'" data-v="'+g+'" type="button">'+g+'</button>').join('');
+function chipGroup(el,cb){el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{el.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');cb(c.dataset.v);});}
+chipGroup($('grades'),v=>grade=v);
+chipGroup($('subjects'),v=>subject=v);
+$('photoBox').onclick=()=>$('photoInput').click();
+$('photoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;$('photoPreview').src=URL.createObjectURL(f);$('photoPreview').classList.remove('hidden');$('photoHint').classList.add('hidden');if(!$('problem').value.trim())$('problem').value='（写真の宿題）Bài tập trong ảnh chụp';};
+const SAMPLES=[
+{grade:'小3',subject:'math',title:'Toán lớp 3 — Phép chia',problem:'24÷6 の計算のしかたを考えましょう。クッキーが24まいあります。6人で同じ数ずつ分けると、1人分は何まいですか。'},
+{grade:'小4',subject:'math',title:'Toán lớp 4 — Cộng phân số',problem:'3/4 + 1/8 を計算しましょう。'},
+{grade:'小2',subject:'kanji',title:'Kanji lớp 2 — 学校・先生・友達',problem:'「学校」「先生」「友達」の読み方と、文の作り方を練習したい。'},
+{grade:'小5',subject:'writing',title:'Viết lớp 5 — Đoạn văn về cuối tuần',problem:'週末にしたことを、5文で書きましょう。'}];
+$('samples').innerHTML=SAMPLES.map((s,i)=>'<button class="sample" data-i="'+i+'" type="button"><b>'+esc(s.title)+'</b><br><span class="muted">'+esc(s.problem)+'</span></button>').join('');
+$('samples').querySelectorAll('.sample').forEach(b=>b.onclick=()=>{const s=SAMPLES[Number(b.dataset.i)];grade=s.grade;subject=s.subject;$('problem').value=s.problem;document.querySelectorAll('#grades .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===grade));document.querySelectorAll('#subjects .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===subject));makeLesson();});
+function rand(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function gcd(a,b){return b?gcd(b,a%b):a;}
+function mathLesson(problem){
+const div=problem.match(/(\d+)\s*[÷\/]\s*(\d+)/);
+const frac=problem.match(/(\d+)\s*\/\s*(\d+)\s*\+\s*(\d+)\s*\/\s*(\d+)/);
+let explain='',qs=[],ans=[];
+if(frac){const a=+frac[1],b=+frac[2],c=+frac[3],d=+frac[4];const lcm=b*d/gcd(b,d),na=a*(lcm/b),nc=c*(lcm/d);
+explain='Bài này cộng hai phân số khác mẫu số. Cách làm của trường Nhật: quy đồng mẫu số trước (通分). '+a+'/'+b+' = '+na+'/'+lcm+', '+c+'/'+d+' = '+nc+'/'+lcm+', cộng tử số được '+(na+nc)+'/'+lcm+'. Bố mẹ chỉ cần nhắc con một câu: "Mẫu số chưa giống nhau thì chưa cộng được".';
+for(let i=0;i<5;i++){const d1=[2,3,4,6,8][rand(0,4)],d2=[2,3,4,6,8][rand(0,4)];if(d1===d2)continue;const n1=rand(1,d1-1),n2=rand(1,d2-1);const l=d1*d2/gcd(d1,d2);qs.push(n1+'/'+d1+' + '+n2+'/'+d2);ans.push((n1*(l/d1)+n2*(l/d2))+'/'+l);}
+}else if(div){const a=+div[1],b=+div[2];
+explain='Bài chia '+a+'÷'+b+': nghĩa là chia đều '+a+' phần cho '+b+' người. Trường Nhật dạy con nghĩ ngược từ phép nhân: "'+b+' nhân mấy bằng '+a+'?" '+b+'×'+(a/b)+'='+a+' nên đáp án là '+(a/b)+'. Bố mẹ hỏi con câu đó thay vì nói đáp án luôn, con sẽ nhớ lâu hơn.';
+for(let i=0;i<5;i++){const d=rand(2,9),q=rand(2,9);qs.push((d*q)+'÷'+d);ans.push(String(q));}
+}else{explain='Đề bài: '+problem+'\nBố mẹ đọc đề cùng con, gạch chân con số và câu hỏi cuối bài. Hỏi con: "Bài này hỏi gì? Cần cộng, trừ, nhân hay chia?" Chỉ gợi ý bước đầu, để con tự tính bước tiếp theo.';
+for(let i=0;i<5;i++){const a=rand(12,89),b=rand(11,79);qs.push(a+' + '+b);ans.push(String(a+b));}}
+return{explain:explain,qs:qs,ans:ans,goal:'Hiểu cách làm của trường Nhật và tự làm đúng 5 bài tương tự'};}
+function kanjiLesson(problem){
+const words=[['学校','がっこう','trường học'],['先生','せんせい','thầy/cô giáo'],['友達','ともだち','bạn bè'],['電車','でんしゃ','tàu điện'],['天気','てんき','thời tiết']];
+return{explain:'Học kanji hiệu quả nhất là học theo từ, không học từng chữ rời. Mỗi từ con đọc to 3 lần, viết 2 lần, rồi tự đặt một câu ngắn. Bố mẹ không cần biết tiếng Nhật: cứ nhìn phần đáp án tiếng Việt để biết con đọc đúng chưa, và khen khi con đặt được câu của riêng mình.',qs:words.map(w=>'「'+w[0]+'」の読み方を書きましょう。文も作りましょう。'),ans:words.map(w=>w[0]+' = '+w[1]+' ('+w[2]+')'),goal:'Đọc đúng và đặt câu được với 5 từ kanji hôm nay'};}
+function writingLesson(problem){
+return{explain:'Viết đoạn văn ngắn theo khung 3 phần trường Nhật hay dạy: はじめ (mở đầu: khi nào, ở đâu), なか (diễn biến: làm gì, thấy gì), おわり (kết: cảm nghĩ). Bố mẹ hỏi con bằng tiếng Việt trước rồi để con tự viết lại bằng tiếng Nhật, sai cũng không sao.',qs:['週末、いつ・どこで・だれと過ごしましたか。1文で書きましょう。','何をしましたか。2文で書きましょう。','いちばん楽しかったことは何ですか。','そのとき、どんな気持ちでしたか。','5文をつなげて、声に出して読みましょう。'],ans:['Ví dụ mẫu: 土曜日に、家族と公園へ行きました。サッカーをしたり、お弁当を食べたりしました。いちばん楽しかったのは、弟と走ったことです。とてもうれしかったです。また行きたいです。'],goal:'Viết được đoạn 5 câu có mở đầu, diễn biến và cảm nghĩ'};}
+let timerId=null,remain=900;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+$('btnTimer').onclick=()=>{if(timerId){clearInterval(timerId);timerId=null;$('btnTimer').textContent='▶ Tiếp tục';return;}$('btnTimer').textContent='⏸ Tạm dừng';timerId=setInterval(()=>{remain=Math.max(0,remain-1);$('timer').textContent=fmt(remain);if(remain<900)$('progress').children[0].classList.add('done');if(remain<=600)$('progress').children[1].classList.add('done');if(remain===0){clearInterval(timerId);timerId=null;$('btnTimer').textContent='⏰ Hết 15 phút';}},1000);};
+function showStreak(){const n=Number(localStorage.getItem('tutorDone')||0);$('streak').textContent=n?('Gia đình mình đã hoàn thành '+n+' buổi học. Học đều mỗi ngày quan trọng hơn học nhiều một lúc.'):'';}
+showStreak();
+$('btnDone').onclick=()=>{const n=Number(localStorage.getItem('tutorDone')||0)+1;localStorage.setItem('tutorDone',n);showStreak();$('btnDone').textContent='✓ Đã xong '+n+' buổi. Hẹn mai nhé!';};
+$('btnAnswers').onclick=()=>$('answers').style.display=$('answers').style.display==='block'?'none':'block';
+function makeLesson(){
+const problem=$('problem').value.trim();
+if(!problem){alert('Bố mẹ chụp bài tập, gõ đề bài, hoặc chọn một bài mẫu bên dưới nhé.');return;}
+const btn=$('btnMake');btn.disabled=true;btn.innerHTML='<span class="spin"></span>Đang soạn buổi học…';
+setTimeout(()=>{
+const L=subject==='kanji'?kanjiLesson(problem):subject==='writing'?writingLesson(problem):mathLesson(problem);
+$('lesson').innerHTML='<h3>🎯 Mục tiêu hôm nay ('+esc(grade)+')</h3><p>'+esc(L.goal)+'</p><h3>🇻🇳 Bố mẹ đọc trước (3 phút)</h3><div class="parent">'+esc(L.explain).replace(/\n/g,'<br>')+'</div><h3>🇯🇵 Đề bài của con</h3><div class="jp">'+esc(problem)+'</div><h3>✏️ Con luyện tập (9 phút)</h3><ol class="q">'+L.qs.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol><h3>🌟 Kiểm tra lại (3 phút)</h3><p>Hỏi con: 「今日、できるようになったことは何？」(Hôm nay con làm được điều gì mới?) Khen cụ thể một điều con làm tốt, rồi kết thúc đúng giờ dù chưa làm hết.</p>';
+$('answers').innerHTML='<b>Đáp án:</b><br>'+L.ans.map((a,i)=>(i+1)+'. '+esc(a)).join('<br>');
+$('answers').style.display='none';
+$('lessonCard').classList.remove('hidden');
+remain=900;$('timer').textContent='15:00';
+[...$('progress').children].forEach(s=>s.classList.remove('done'));
+$('lessonCard').scrollIntoView({behavior:'smooth'});
+btn.disabled=false;btn.textContent='Tạo buổi học 15 phút';
+},700);}
+$('btnMake').onclick=makeLesson;
+</script>
+</body>
+</html>
